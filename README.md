@@ -1,10 +1,10 @@
 # EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets
 
-[![DOI v1.0.0](https://img.shields.io/badge/DOI%20v1.0.0-10.5281%2Fzenodo.24043833-blue)](https://doi.org/10.5281/zenodo.24043833)
+[![DOI v1.0.0](docs/badges/doi.svg)](https://doi.org/10.5281/zenodo.24043833)
 [![CPU evidence checks](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements_cpu_verified.txt)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![Extended evidence](https://img.shields.io/badge/Evidence-132%20resampling%20rows%20%7C%201200%20timing%20records-176B65)](extended/README.md)
+[![Extended evidence](docs/badges/evidence.svg)](extended/README.md)
 
 **Version 1.1.0 | Research software and reproducibility evidence** for *Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*.
 
