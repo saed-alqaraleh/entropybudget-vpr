@@ -1,0 +1,2 @@
+# Preserve release bytes across Git checkouts for the SHA-256 inventory.
+* -text

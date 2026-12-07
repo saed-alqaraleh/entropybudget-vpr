@@ -1,0 +1,44 @@
+{
+  "B": 20000,
+  "chunk": 200,
+  "commit": "5f56ccf593d592f561f5b5f0e04a960dcb2b4fb4",
+  "counts": {
+    "amstertime": 1000,
+    "baidu": 3208,
+    "nordland": 27592,
+    "san_francisco_partial_embedded_gps": 233,
+    "sped": 607,
+    "st_lucia": 1464,
+    "svox": 1000,
+    "svox_night": 823,
+    "svox_rain": 937
+  },
+  "design": "paired physical query; fixed stratum sizes; noncircular moving blocks for Nordland and St Lucia; iid primary and Baidu",
+  "inputs": {
+    "all_images_paths.txt": "d9aa03102a0553ef6f786e64fc53d58b97d0783d09577974fe6794d0b103de9a",
+    "external_primary_per_query_runner_audit_deduplicated.csv": "06075ce09ab33ba2fb2e09d4d90aeed5bbd6dc6f187f30402f49ed0901cbc780",
+    "phaseA_per_query_metrics.csv": "415ddf59515830015fe6bbdb8dbe99bf9a119efa9835a43b712a0b04a17f7923"
+  },
+  "numpy": "2.4.6",
+  "order_sha": "67bae00e35cc97b57128d0b0b1fd6d6751b8bb8006e7e953faef3d11c472545e",
+  "scenarios": {
+    "iid_reference": [
+      1,
+      1
+    ],
+    "large": [
+      250,
+      50
+    ],
+    "medium": [
+      100,
+      20
+    ],
+    "small": [
+      25,
+      5
+    ]
+  },
+  "seed": 20261205,
+  "source_sha": "0552d3cd62cdba19e3b4e5f19e8fee45d077c2854126466a559a254d134a1440"
+}

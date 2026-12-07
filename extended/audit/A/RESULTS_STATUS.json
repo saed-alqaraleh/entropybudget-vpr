@@ -1,0 +1,12 @@
+{
+  "bootstrap_replicates_per_scenario": 20000,
+  "checkpoint_batches": 400,
+  "external": "Nordland/St Lucia blocks, Baidu iid; fixed dataset weights",
+  "physical_queries": 36864,
+  "point_estimates_validated": true,
+  "primary": "iid stratified; no established temporal ordering",
+  "retriever_records": 73728,
+  "reused_batches": 0,
+  "run_spec_sha": "3f3b7fbd40808af8900809b9838989dda0472eb55330a839fe690d2afed95dbc",
+  "status": "PASS"
+}

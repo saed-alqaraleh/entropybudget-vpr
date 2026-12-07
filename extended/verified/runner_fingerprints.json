@@ -1,0 +1,22 @@
+{
+  "audit/A/code_a.py": {
+    "executed_source_sha256": "0552d3cd62cdba19e3b4e5f19e8fee45d077c2854126466a559a254d134a1440",
+    "change": "Local release path and descriptive docstring; numerical computation unchanged.",
+    "distributed_source_sha256": "7d5a106d443d493bc72e7f3fc41b543d1fddb7f15445fdd3ce157a9f0cbdad9b"
+  },
+  "audit/B/code_b.py": {
+    "executed_source_sha256": "3f752e423da7b1af1ea9d35aea3c1a8c2f17ad7565739cd23a8359d1bdc9a01b",
+    "change": "Local release path and descriptive docstring; numerical computation unchanged.",
+    "distributed_source_sha256": "c4dd9f136210d221d1dfeb1a928a1519e24d43dc1b5c9d808890e703e2901951"
+  },
+  "audit/B2/code_b.py": {
+    "executed_source_sha256": "3f752e423da7b1af1ea9d35aea3c1a8c2f17ad7565739cd23a8359d1bdc9a01b",
+    "change": "Local release path and descriptive docstring; numerical computation unchanged.",
+    "distributed_source_sha256": "c4dd9f136210d221d1dfeb1a928a1519e24d43dc1b5c9d808890e703e2901951"
+  },
+  "audit/B2/code_b2.py": {
+    "executed_source_sha256": "959ffd2d6571849d3feb888794a9125020a7594e92c19b99fdae3e6ca45792a3",
+    "change": "None; exact executed B2 source.",
+    "distributed_source_sha256": "959ffd2d6571849d3feb888794a9125020a7594e92c19b99fdae3e6ca45792a3"
+  }
+}

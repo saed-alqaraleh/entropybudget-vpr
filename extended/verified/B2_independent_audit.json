@@ -1,0 +1,138 @@
+{
+  "status": "PASS_INDEPENDENT_CPU_AUDIT",
+  "run_spec_sha256": "e35c0d78c60dc94c00ef1dcbbfc6e66fd7fcc70fb1404c08bf51d29ad92cb88f",
+  "status_sha256": "fd0ce1a423c5b961a2274b62a4658c9550586756bb1e19c2a891fc8cdebeb35d",
+  "zip_sha256": "5c91ff3c91fe390c940ba60dcf27ab750b81b7961d02369ecb25d843641764f3",
+  "original_code_B_spec_sha256": "d466b0722cd422f02af74d865092dcbf142e1bd5c48ce9749f2f2e3274c8524c",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "environment": {
+    "cpu_threads": 6,
+    "cuda": "13.0",
+    "cv2": "4.14.0",
+    "driver": "NVIDIA A100-SXM4-40GB, 580.82.07",
+    "faiss": "1.16.1",
+    "numpy": "2.4.6",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "torch": "2.14.1+cu130"
+  },
+  "n": 600,
+  "paid_prefix_rankings": 600,
+  "top100_exact_vs_Code_B": 600,
+  "top1_exact_vs_Code_B": 600,
+  "budget_exact_vs_Code_B": 600,
+  "validated_complete_policy_runs": 3,
+  "summary_records": [
+    {
+      "method": "uniform_m20",
+      "n": 200,
+      "mean_depth": 20.0,
+      "verified_pairs": 4000,
+      "allocation_ready_ms": 0.0,
+      "mean_response_ms": 60779.93424863501,
+      "median_response_ms": 60611.933323499994,
+      "p95_response_ms": 115658.34226374999,
+      "batch_wall_ms": 121609.447966,
+      "first_response_ms": 625.997516,
+      "last_response_ms": 121609.447966
+    },
+    {
+      "method": "entropy_budget",
+      "n": 200,
+      "mean_depth": 20.0,
+      "verified_pairs": 4000,
+      "allocation_ready_ms": 8680.752735,
+      "mean_response_ms": 64416.92677838501,
+      "median_response_ms": 67667.9229785,
+      "p95_response_ms": 115381.1506971,
+      "batch_wall_ms": 118117.172974,
+      "first_response_ms": 8681.918259,
+      "last_response_ms": 118117.172974
+    },
+    {
+      "method": "uniform_m50",
+      "n": 200,
+      "mean_depth": 50.0,
+      "verified_pairs": 10000,
+      "allocation_ready_ms": 0.0,
+      "mean_response_ms": 139496.13427480002,
+      "median_response_ms": 139381.117097,
+      "p95_response_ms": 264169.24470235,
+      "batch_wall_ms": 277743.071216,
+      "first_response_ms": 1498.655468,
+      "last_response_ms": 277743.071216
+    }
+  ],
+  "contrasts": {
+    "uniform_m20": {
+      "mean_response_ms": {
+        "difference_s": 3.6369925297500014,
+        "relative_percent": 5.9838704577599655
+      },
+      "median_response_ms": {
+        "difference_s": 7.055989655000012,
+        "relative_percent": 11.641254895039488
+      },
+      "p95_response_ms": {
+        "difference_s": -0.27719156664998446,
+        "relative_percent": -0.23966413595819525
+      },
+      "batch_wall_ms": {
+        "difference_s": -3.4922749920000062,
+        "relative_percent": -2.871713547270105
+      },
+      "first_response_ms": {
+        "difference_s": 8.055920743,
+        "relative_percent": 1286.893404062645
+      }
+    },
+    "uniform_m50": {
+      "mean_response_ms": {
+        "difference_s": -75.07920749641501,
+        "relative_percent": -53.82171189669882
+      },
+      "median_response_ms": {
+        "difference_s": -71.7131941185,
+        "relative_percent": -51.451154655757556
+      },
+      "p95_response_ms": {
+        "difference_s": -148.78809400525,
+        "relative_percent": -56.3230190451941
+      },
+      "batch_wall_ms": {
+        "difference_s": -159.62589824200003,
+        "relative_percent": -57.4725041899819
+      },
+      "first_response_ms": {
+        "difference_s": 7.183262791,
+        "relative_percent": 479.3138212471394
+      }
+    }
+  },
+  "diagnostics": {
+    "entropy_budget": {
+      "policy_clock_ms": 118120.809,
+      "clock_minus_makespan_ms": 3.636025999992853,
+      "total_retrieval_s": 8.678357096999997,
+      "total_local_s": 109.43330449599999,
+      "latest_retrieval_ready_s": 8.679731953000001,
+      "allocation_ready_s": 8.680752735
+    },
+    "uniform_m20": {
+      "policy_clock_ms": 121612.897,
+      "clock_minus_makespan_ms": 3.449033999990206,
+      "total_retrieval_s": 8.206926164999969,
+      "total_local_s": 113.39795908400001,
+      "latest_retrieval_ready_s": 121.06320001,
+      "allocation_ready_s": 0.0
+    },
+    "uniform_m50": {
+      "policy_clock_ms": 277746.566,
+      "clock_minus_makespan_ms": 3.4947839999804273,
+      "total_retrieval_s": 8.190339021999865,
+      "total_local_s": 269.54784654100035,
+      "latest_retrieval_ready_s": 276.45529813200005,
+      "allocation_ready_s": 0.0
+    }
+  },
+  "scope": "200 simultaneous image submissions, common t0 before query-dependent computation; serial execution in a shared deterministic query order; adaptive ranking prepass and allocation inside stopwatch; full ordered top100 output; gallery preparation/warmup/checkpoint I/O outside; interarrival gaps, network overhead and sustained throughput unmeasured"
+}
