@@ -1,8 +1,21 @@
 # EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets
 
+[![DOI v1.0.0](https://img.shields.io/badge/DOI%20v1.0.0-10.5281%2Fzenodo.24043833-blue)](https://doi.org/10.5281/zenodo.24043833)
+[![CPU evidence checks](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements_cpu_verified.txt)
+[![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![Extended evidence](https://img.shields.io/badge/Evidence-132%20resampling%20rows%20%7C%201200%20timing%20records-176B65)](extended/README.md)
+
 **Version 1.1.0 | Research software and reproducibility evidence** for *Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*.
 
 EntropyBudget allocates geometric verification across visual place recognition (VPR) queries using retrieval uncertainty measured before local matching. This repository provides the implementation, experimental configurations, evaluation scripts, integrity tests, per-query evidence, retrieval comparisons, and GPU timing records. Version 1.1.0 preserves the v1.0.0 implementation, frozen policy and original outcomes, and adds temporal-dependence sensitivity analysis and direct queue-inclusive wall-clock profiling. The complete stored-evidence verification runs on CPU without downloading datasets or model weights.
+
+## Research highlights
+
+- **Cross-retriever accuracy:** +0.64 percentage points (pp) in Recall@1 versus uniform depth 20 on 4,600 physical queries shared with MegaLoc development (95% query-level CI [+0.27, +1.02]).
+- **Transferable query ordering:** +1.52 pp versus margin ordering at the same depth distribution on 32,264 held-out queries (95% query-level CI [+1.39, +1.64]); the ordering advantage remains positive across all tested temporal-block settings. The frozen depth map and ordering transfer are evaluated separately.
+- **Verification efficiency:** 60% fewer verified pairs and 57.5% lower observed batch completion time than uniform depth 50 on the fixed 200-query Baidu A100 workload.
+- **Auditable evidence:** 132 temporal-block result rows and 1,200 additional timing records, with automated CPU-based checks and preserved original source fingerprints.
 
 ## Quick start: independently verify the evidence
 
@@ -149,11 +162,23 @@ Neither prespecified external hypothesis decision changes. The original confirma
 
 **Queue-inclusive wall-clock response.** On the original 200-query Baidu A100 cohort, all requests share a common submission instant. The adaptive policy performs live cohort retrieval and depth allocation within the timer; each response ends at its complete ordered top-100 ranking. The policies share a fixed serial processing order and each is measured in one uninterrupted pass.
 
-| Policy | Mean depth | Verified pairs | Allocation ready (s) | Mean (s) | Median (s) | p95 (s) | Batch completion (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniform 20 | 20 | 4,000 | — | 60.780 | 60.612 | 115.658 | 121.609 |
-| EntropyBudget | 20 | 4,000 | 8.681 | 64.417 | 67.668 | 115.381 | 118.117 |
-| Uniform 50 | 50 | 10,000 | — | 139.496 | 139.381 | 264.169 | 277.743 |
+**Verification workload and allocation readiness**
+
+| Policy | Mean depth | Verified pairs | Allocation ready (s) |
+| :--- | ---: | ---: | ---: |
+| Uniform 20 | 20 | 4,000 | — |
+| **EntropyBudget** | 20 | 4,000 | 8.681 |
+| Uniform 50 | 50 | 10,000 | — |
+
+**Queue-inclusive response and batch completion (seconds)**
+
+| Policy | Mean | Median | p95 | Batch completion |
+| :--- | ---: | ---: | ---: | ---: |
+| Uniform 20 | 60.780 | 60.612 | 115.658 | 121.609 |
+| **EntropyBudget** | 64.417 | 67.668 | 115.381 | 118.117 |
+| Uniform 50 | 139.496 | 139.381 | 264.169 | 277.743 |
+
+The dash indicates that uniform policies require no cohort allocation gate.
 
 Relative to uniform depth 50, EntropyBudget reduces observed batch completion time by **57.5%** with **60% fewer verified pairs**. At matched verification work, observed p95 and batch completion times are close; mean and median responses are higher for adaptive allocation in this measured pass. These measurements characterize a fixed simultaneous-submission workload, not staggered arrivals or sustained throughput. The separate direct individual-request profile uses a prepared cohort allocation and excludes its 11.738 s prepass; it is not pooled with the batch-inclusive profile. See [timing scope](docs/timing_scope.md) and [the raw full-ranking records](extended/audit/B2/).
 
