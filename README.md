@@ -1,24 +1,25 @@
 # EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets
 
-**Official implementation and reproducibility materials** for *Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*.
+**Version 1.1.0 | Research software and reproducibility evidence** for *Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*.
 
-EntropyBudget allocates geometric verification across visual place recognition (VPR) queries using retrieval uncertainty measured before local matching. This repository provides the implementation, experimental configurations, evaluation scripts, integrity tests, per-query evidence, retrieval comparisons, and GPU timing records. The verification scripts reproduce the reported numerical summaries from the supplied evidence.
+EntropyBudget allocates geometric verification across visual place recognition (VPR) queries using retrieval uncertainty measured before local matching. This repository provides the implementation, experimental configurations, evaluation scripts, integrity tests, per-query evidence, retrieval comparisons, and GPU timing records. Version 1.1.0 preserves the v1.0.0 implementation, frozen policy and original outcomes, and adds temporal-dependence sensitivity analysis and direct queue-inclusive wall-clock profiling. The complete stored-evidence verification runs on CPU without downloading datasets or model weights.
 
-## Quick start
+## Quick start: independently verify the evidence
 
-Use Python 3.12 to verify the stored evidence on CPU.
+From a clean copy of this release (Linux or WSL recommended), use **Python 3.12** and the pinned dependencies (including pandas 2.2.3). Create the environment outside the release directory so that the strict file inventory remains valid.
 
 ```bash
-git clone https://github.com/saed-alqaraleh/entropybudget-vpr.git
-cd entropybudget-vpr
+python3.12 -m venv ../entropybudget-env
+source ../entropybudget-env/bin/activate
 python -m pip install -r requirements_cpu_verified.txt
-python scripts/verify_release.py --check-inventory
-python tests/smoke_authentic_subset.py
-python scripts/reproduce_a100_table.py
-python scripts/reproduce_compact_retrieval_audit.py
+python verify_all.py
 ```
 
-These commands verify the release files, run a scoring check, and reconstruct the A100 timing and retrieval comparisons. See [Reproduce the stored evidence](#reproduce-the-stored-evidence) for the full verification procedure.
+The verifier checks the complete SHA-256 inventory, protected source and configuration fingerprints, original scorer and timing records, all nine historical numerical CSVs, **132 paired resampling results**, and **1,200 additional timing records**. Recomputations run in a temporary copy and do not overwrite the archived evidence. Python 3.12 with pandas 2.2.3 is required for the reference byte-level serialization checks; other Python versions can produce different CSV bytes. See [reproducibility](docs/reproducibility.md) and [extended experiments](extended/README.md).
+
+For a focused check of the new evidence (without the longer original scorer and numerical replay), run `python verify_all.py --extended-only`.
+
+For independent GPU execution, consult [execution](docs/execution.md) and [the recorded environment and input requirements](extended/README.md#independent-execution). CPU verification is not fresh GPU inference.
 
 ## Method
 
@@ -34,6 +35,7 @@ For verified candidates, the fixed spatial rank-fusion scorer combines global si
 
 | Path | Purpose |
 | --- | --- |
+| `extended/` | Temporal-block bootstrap, direct profiling runners, frozen records, full rankings and independent checks |
 | `src/` | Research implementation and GPU entrypoints; five protected files retain recorded source fingerprints |
 | `configs/` | Recorded experimental configuration values |
 | `tests/` | CPU source, scorer, geometry, and execution-path checks |
@@ -106,7 +108,7 @@ These checks do not amount to fresh GPU inference. For image-level execution, ob
 
 ## Key results reported in the manuscript
 
-The primary cohort comprises **4,600 physical queries** across six conditions. The allocation is frozen before matched SALAD and BoQ-DINOv2 confirmation. All Recall@1 values below are percentages (manuscript Table 3):
+The primary cohort comprises **4,600 physical queries** shared with MegaLoc development across six conditions. The allocation is frozen before matched SALAD and BoQ-DINOv2 confirmation. All Recall@1 values below are percentages (manuscript Table 3):
 
 | Retriever | Retrieval only | Uniform depth 20 | Margin, cost 20 | EntropyBudget, cost 20 | Uniform depth 50 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -115,11 +117,11 @@ The primary cohort comprises **4,600 physical queries** across six conditions. T
 
 Averaged within matched physical queries across retrievers, the frozen policy exceeds **uniform depth 20 by +0.64 percentage points (pp; 95% CI [+0.27, +1.02])**, exceeds equal-budget margin allocation by **+0.26 pp ([+0.01, +0.52])**, and differs from **uniform depth 50 by +0.13 pp ([−0.18, +0.45])** while using **60% fewer verifications**.
 
-**External evaluation:** The three new datasets comprise **32,264 queries** (St Lucia 1,464; Nordland 27,592; Baidu 3,208). Entropy-based query ordering exceeds equal-budget margin allocation by **+1.52 pp ([+1.39, +1.64])**. Crucially, the unchanged depth map **underperforms uniform depth 20 by −0.31 pp ([−0.45, −0.16])** and differs from uniform depth 50 by **−0.74 pp** (one-sided 95% lower bound **−0.845 pp**). The two prespecified external criteria, H1 and H2, are **not supported**. The negative equal-budget contrast concentrates on Baidu, where verification benefits queries across the uncertainty spectrum (SALAD **−2.49 pp**, BoQ-DINOv2 **−2.52 pp** versus uniform depth 20). These results distinguish transfer of the *ordering* from calibration of the fixed depth map to each workload (manuscript Sections 5.7–5.9).
+**External evaluation:** The three held-out datasets comprise **32,264 queries** (St Lucia 1,464; Nordland 27,592; Baidu 3,208). Entropy-based query ordering exceeds equal-budget margin allocation by **+1.52 pp ([+1.39, +1.64])**. The unchanged depth map differs from uniform depth 20 by **−0.31 pp ([−0.45, −0.16])** and differs from uniform depth 50 by **−0.74 pp** (one-sided 95% lower bound **−0.845 pp**). The two prespecified external criteria, H1 and H2, are **not supported**. The negative equal-budget contrast concentrates on Baidu, where verification benefits queries across the uncertainty spectrum (SALAD **−2.49 pp**, BoQ-DINOv2 **−2.52 pp** versus uniform depth 20). These results distinguish transfer of the *ordering* from calibration of the fixed depth map to each workload (manuscript Sections 5.7–5.9).
 
 ## Timing scope and A100 service profile
 
-Reported **query service time** sums image decoding and global descriptor extraction, top-100 search, and local processing through final top-1 scoring. Timed stages include reads of staged query images and, at positive depth, query SuperPoint extraction, gallery-feature loading and transfer, LightGlue matching, MAGSAC estimation, and final scoring. Offline gallery and index preparation, input staging, checkpoint I/O, batch waiting, and entropy and allocation overhead fall outside the sum. The retrieval prepass wall time and allocation overhead are reported separately. Uninterrupted image-to-ranking latency and sustained throughput remain unmeasured (manuscript Section 4.5).
+Reported **query service time** sums image decoding and global descriptor extraction, top-100 search, and local processing through final top-1 scoring. Timed stages include reads of staged query images and, at positive depth, query SuperPoint extraction, gallery-feature loading and transfer, LightGlue matching, MAGSAC estimation, and final scoring. Offline gallery and index preparation, input staging, checkpoint I/O, batch waiting, and entropy and allocation overhead fall outside the sum. The retrieval prepass wall time and allocation overhead are reported separately. These historical stage-summed measurements are distinct from the direct fixed-cohort measurements introduced in v1.1.0.
 
 | Dataset, 200-query A100 sample | Policy | Mean depth | Mean service ms | Median ms | p95 ms |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -132,6 +134,29 @@ Reported **query service time** sums image decoding and global descriptor extrac
 
 Against uniform depth 50, mean A100 service demand decreases by **56.9%** on Nordland and **57.6%** on Baidu. At equal mean depth, the verification-heavy branch increases p95 service time to **2.10×** and **2.29×** that of uniform depth 20. Values above are exactly the rounded values in manuscript Table 9; the reconstruction script checks unrounded stored records. See `docs/timing_scope.md`.
 
+## Extended statistical and computational evidence
+
+**Temporal dependence.** The original query-level intervals assume within-dataset physical-query independence. The additional paired, stratified moving-block analysis preserves retriever pairing, allocations and dataset weights. Verified sequence/capture ordering covers 90.06% of the external cohort; primary conditions and Baidu retain individual-query resampling. Across all four 20,000-resample schemes, the external entropy-minus-margin ordering advantage remains positive at the same depth distribution.
+
+| Nordland / St Lucia block length | Policy − uniform 20 (95% CI, pp) | Policy − margin (95% CI, pp) | Policy − uniform 50 (95% CI, pp) | H2 one-sided 95% lower (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 / 1 | [−0.45, −0.16] | [+1.39, +1.64] | [−0.86, −0.62] | −0.843 |
+| 25 / 5 | [−0.46, −0.14] | [+1.34, +1.70] | [−0.91, −0.57] | −0.886 |
+| 100 / 20 | [−0.48, −0.13] | [+1.28, +1.77] | [−0.97, −0.52] | −0.933 |
+| 250 / 50 | [−0.50, −0.11] | [+1.20, +1.86] | [−1.04, −0.46] | −0.992 |
+
+Neither prespecified external hypothesis decision changes. The original confirmatory H2 lower bound (−0.845 pp) is retained separately from the sensitivity analysis. Full-precision results and input manifests are in [`extended/audit/A/`](extended/audit/A/) and [`extended/verified/`](extended/verified/).
+
+**Queue-inclusive wall-clock response.** On the original 200-query Baidu A100 cohort, all requests share a common submission instant. The adaptive policy performs live cohort retrieval and depth allocation within the timer; each response ends at its complete ordered top-100 ranking. The policies share a fixed serial processing order and each is measured in one uninterrupted pass.
+
+| Policy | Mean depth | Verified pairs | Allocation ready (s) | Mean (s) | Median (s) | p95 (s) | Batch completion (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform 20 | 20 | 4,000 | — | 60.780 | 60.612 | 115.658 | 121.609 |
+| EntropyBudget | 20 | 4,000 | 8.681 | 64.417 | 67.668 | 115.381 | 118.117 |
+| Uniform 50 | 50 | 10,000 | — | 139.496 | 139.381 | 264.169 | 277.743 |
+
+Relative to uniform depth 50, EntropyBudget reduces observed batch completion time by **57.5%** with **60% fewer verified pairs**. At matched verification work, observed p95 and batch completion times are close; mean and median responses are higher for adaptive allocation in this measured pass. These measurements characterize a fixed simultaneous-submission workload, not staggered arrivals or sustained throughput. The separate direct individual-request profile uses a prepared cohort allocation and excludes its 11.738 s prepass; it is not pooled with the batch-inclusive profile. See [timing scope](docs/timing_scope.md) and [the raw full-ranking records](extended/audit/B2/).
+
 ## Integrity and licensing
 
 The five protected source files retain the released SHA-256 values in `source_fingerprints.json`. **Four** byte-match their recorded executed counterparts; `src/benchmark_e2e_resilient.py` differs from the executed source only in a command-line help string, with no change to computation or numerical settings. Renamed protected files have an explicit source-to-release path mapping. Every released file is included in `SHA256_FILE_INVENTORY.json`, excluding the inventory itself.
@@ -140,4 +165,4 @@ Original code: [MIT License](LICENSE), copyright © 2026 The Authors. Third-part
 
 ## Citation
 
-The software citation and author affiliations are in [CITATION.cff](CITATION.cff).
+*EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*, research software, version 1.1.0. Cite the specific version used. The original v1.0.0 archive remains available under [DOI 10.5281/zenodo.24043833](https://doi.org/10.5281/zenodo.24043833).

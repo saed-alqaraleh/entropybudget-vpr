@@ -1,0 +1,20 @@
+{
+  "historical_snapshot_files": 129,
+  "historical_inventory_checks": "PASS",
+  "public_v1_tag_inventory_files": 130,
+  "public_tag_reconstruction": "PASS: 130/130 declared hashes matched",
+  "direct_live_tag_git_blob_checks": "18/18 matched reconstructed bytes",
+  "protected_source_fingerprints": "5/5 released fingerprints matched; 4/5 byte-identical to recorded executed files, one documented help-string change; computation unchanged",
+  "three_archived_configurations": "3/3 hashes matched",
+  "archived_correctness_indicators": 18400,
+  "independent_reference_checks": 960,
+  "tail_invariance_checks": 2520,
+  "spatial_pair_checks": 5000,
+  "archived_a100_policy_query_records": 1200,
+  "archived_a100_summary_rows": 6,
+  "regenerated_numerical_csvs": "9/9 byte-identical",
+  "new_paired_block_result_rows": "132/132 reproduced",
+  "new_direct_request_records": "600/600 validated",
+  "new_batch_inclusive_records": "600/600 validated",
+  "verification_scope": "Stored-evidence CPU replay and read-only archival fingerprint checks; actual GPU profiling records are retained, not re-executed on CPU."
+}

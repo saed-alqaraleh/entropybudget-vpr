@@ -21,3 +21,7 @@ Recorded A100 model-weight hashes:
 | `superpoint_v1.pth` | `52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e` |
 
 These values are transcribed from `profiling/a100/RECORDED_ENVIRONMENT_NO_PRIVATE_PATHS.json`. The BoQ source commit belongs to the A100 recorded checkout and, by itself, does **not** establish the revision of every earlier retriever execution. The original model weights, image datasets, upstream code, and source license files are not redistributed here. `src/boq_hub_recovery.py` is a local source-loading utility, not a copied BoQ model. Observe upstream licenses for any separately downloaded, adapted, or redistributed third-party code.
+
+## Extended direct profiles
+
+The additional B and B2 runs record A100-SXM4-40GB, PyTorch 2.14.1+cu130, CUDA 13.0, FAISS 1.16.1, NumPy 2.4.6, OpenCV 4.14.0 and Python 3.13.16. The full recorded run specifications, driver, weight, source and gallery-shard hashes are retained in `extended/audit/B/run_spec.json` and `extended/audit/B2/run_spec.json`. Do not combine absolute timings across different sessions or substitute CPU requirements for GPU dependencies.
