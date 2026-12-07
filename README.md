@@ -1,6 +1,6 @@
 # EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets
 
-[![DOI v1.0.0](docs/badges/doi.svg)](https://doi.org/10.5281/zenodo.24043833)
+[![DOI v1.1.0](docs/badges/doi.svg)](https://doi.org/10.5281/zenodo.24957061)
 [![CPU evidence checks](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/entropybudget-vpr/actions/workflows/checks.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements_cpu_verified.txt)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
@@ -190,4 +190,4 @@ Original code: [MIT License](LICENSE), copyright © 2026 The Authors. Third-part
 
 ## Citation
 
-*EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*, research software, version 1.1.0. Cite the specific version used. The original v1.0.0 archive remains available under [DOI 10.5281/zenodo.24043833](https://doi.org/10.5281/zenodo.24043833).
+*EntropyBudget: Uncertainty-Guided Query-Adaptive Geometric Verification for Visual Place Recognition under Computational Budgets*, research software, version 1.1.0. Cite the specific version used. The extended [v1.1.0 release](https://github.com/saed-alqaraleh/entropybudget-vpr/releases/tag/v1.1.0) is archived under [DOI 10.5281/zenodo.24957061](https://doi.org/10.5281/zenodo.24957061). The original v1.0.0 archive remains available under [DOI 10.5281/zenodo.24043833](https://doi.org/10.5281/zenodo.24043833).

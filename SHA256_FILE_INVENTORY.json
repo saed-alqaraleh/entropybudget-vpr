@@ -20,8 +20,8 @@
     "sha256": "9f1abe28a25b5f6f95c58a81a647de3fa72ff6388d228c59bddd079255709989"
   },
   "README.md": {
-    "bytes": 20549,
-    "sha256": "780e88d50b94e964ee1015274604b6c73b3db3f0117c153f19d7f63349ffe582"
+    "bytes": 20742,
+    "sha256": "a071c58ff8d4949fffc6adfd188011edc2cf200758a66afe4aa2585b8dde9cdc"
   },
   "REPRODUCIBILITY_SCOPE.txt": {
     "bytes": 525,
@@ -177,7 +177,7 @@
   },
   "docs/badges/doi.svg": {
     "bytes": 930,
-    "sha256": "957c348b568ec9031b20a8124ff7ae9dd60ac92f913807c5636a8b986c45b9a6"
+    "sha256": "628557bad672d64f01a849ba5597ad55484ff837dbf0b7d06bd00adbab59f24c"
   },
   "docs/badges/evidence.svg": {
     "bytes": 934,
